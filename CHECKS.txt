@@ -1,0 +1,14 @@
+3-free orders for n=3..13: [4, 10, 20, 48, 104, 282, 496, 1066, 2460, 6128, 12840]
+Interior tests: 437752 failures outside margin: 7254
+Anchor tests through k=64 at shift -117: 192024
+Anchor tests through k=64 at shift 0: 192024
+Anchor tests through k=64 at shift 314: 192024
+Bridged leaf pairs: 21158 adjacent pairs: 682
+Small order r=9, binary: 0 tail triples, 32 crossings
+Small order r=9, band then binary: 2001 tail triples, 0 crossings
+Small order r=17, binary: 0 tail triples, 58 crossings
+Small order r=17, band then binary: 7198 tail triples, 0 crossings
+Small order r=33, binary: 0 tail triples, 110 crossings
+Small order r=33, band then binary: 27259 tail triples, 0 crossings
+F4 = 72393947087/30517578125
+Exact rational tree tests: 300

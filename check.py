@@ -54,10 +54,12 @@ def preimages(shift):
                 start = shift - 3*k + (late-shift) % (2*p)
                 for b in range(start, shift+3*k, 2*p):
                     local = 0
+                    twice_b, thrice_b = 2*b, 3*b
                     for a in range(shift-3*k, shift+3*k):
-                        c, d = 2*b-a, 3*b-2*a
+                        c = twice_b-a
                         if c % k != i:
                             continue
+                        d = thrice_b-2*a
                         assert a % (2*p) == i % (2*p)
                         assert d % (2*p) == late
                         assert (3*c-2*d, 2*c-d) == (a, b)
@@ -176,10 +178,14 @@ def growth():
                        for j in range(h) for s in [1 << j]
                        for a in range(0,k,2*s)}
             w = [Q(1)] * k
+            bounds = {}
             for b in reversed(range(k)):
                 for (a,s),factor in factors.items():
                     if a <= b < a+s:
-                        w[b] = max(w[b], beta*sum(w[a+s:a+2*s])/(s*factor))
+                        # The right sibling is final before any left leaf is visited.
+                        if (a,s) not in bounds:
+                            bounds[a,s] = beta*sum(w[a+s:a+2*s])/(s*factor)
+                        w[b] = max(w[b], bounds[a,s])
             exact = Q(1)
             for _ in range(h):
                 exact = exact * (1+beta*exact)/2
